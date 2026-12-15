@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/main-layout :: head('Manage Departments')}"></head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-200">
+
+<div th:replace="~{layout/main-layout :: sidebar('departments')}"></div>
+
+<div class="md:ms-64 min-h-screen flex flex-col">
+    <header th:replace="~{layout/main-layout :: navbar}"></header>
+
+    <main class="flex-grow p-4 md:p-6 mt-16">
+        
+        <div class="mb-6">
+            <h1 class="font-extrabold text-2xl md:text-3xl tracking-tight">Academic Departments</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Configure administrative divisions and branches</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Add Department Form -->
+            <div class="p-6 bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm h-fit">
+                <h2 class="font-bold text-lg tracking-tight mb-4">Add Department</h2>
+                <form th:action="@{/admin/departments/save}" th:object="${deptForm}" method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Department Code</label>
+                        <input type="text" th:field="*{code}" required placeholder="CSE" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Department Name</label>
+                        <input type="text" th:field="*{name}" required placeholder="Computer Science & Engineering" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-brand-500">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white font-semibold text-sm rounded-xl transition-all shadow-md">
+                        Create Department
+                    </button>
+                </form>
+            </div>
+
+            <!-- Departments Table -->
+            <div class="lg:col-span-2 p-6 bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                <h2 class="font-bold text-lg tracking-tight mb-4">Existing Departments</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-400 uppercase bg-slate-50 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800">
+                            <tr>
+                                <th class="px-4 py-3">Code</th>
+                                <th class="px-4 py-3">Department Name</th>
+                                <th class="px-4 py-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-900">
+                            <tr th:each="dept : ${departments}">
+                                <td class="px-4 py-3.5 font-mono text-sm font-semibold" th:text="${dept.code}">CSE</td>
+                                <td class="px-4 py-3.5 font-semibold" th:text="${dept.name}">Computer Science</td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <a th:href="@{/admin/departments/delete/{id}(id=${dept.id})}" onclick="return confirm('Are you sure? This will delete all linked courses.')"
+                                       class="px-3.5 py-1.5 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 font-semibold text-xs rounded-lg hover:bg-red-100 transition-colors">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<div th:replace="~{layout/main-layout :: toast}"></div>
+<script th:replace="~{layout/main-layout :: toastScript}"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/main-layout :: head('Manage Announcements')}"></head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-200">
+
+<div th:replace="~{layout/main-layout :: sidebar('announcements')}"></div>
+
+<div class="md:ms-64 min-h-screen flex flex-col">
+    <header th:replace="~{layout/main-layout :: navbar}"></header>
+
+    <main class="flex-grow p-4 md:p-6 mt-16">
+        
+        <div class="mb-6">
+            <h1 class="font-extrabold text-2xl md:text-3xl tracking-tight">Manage Announcements</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Post notifications and track notice board announcements</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Add Announcement Form -->
+            <div class="p-6 bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm h-fit">
+                <h2 class="font-bold text-lg tracking-tight mb-4">Post Announcement</h2>
+                <form th:action="@{/faculty/announcements/save}" th:object="${announcementForm}" method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Announcement Title</label>
+                        <input type="text" th:field="*{title}" required placeholder="e.g. Practical Exam Schedule" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Content Body</label>
+                        <textarea th:field="*{content}" required rows="5" placeholder="Describe the announcement details here..." class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-brand-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white font-semibold text-sm rounded-xl transition-all shadow-md">
+                        Publish Notice
+                    </button>
+                </form>
+            </div>
+
+            <!-- Announcements Feed -->
+            <div class="lg:col-span-2 p-6 bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                <h2 class="font-bold text-lg tracking-tight mb-4">Existing Notices</h2>
+                <div class="space-y-4">
+                    <div th:each="ann : ${announcements}" class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 relative">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase absolute top-4 right-4" th:text="${#temporals.format(ann.createdDate, 'dd MMM yyyy')}">Date</span>
+                        <h4 class="font-bold text-sm text-slate-950 dark:text-white mb-1" th:text="${ann.title}">Announcement Title</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-2" th:text="${ann.content}">Notice Body</p>
+                        <span class="text-[10px] text-brand-500 font-semibold" th:text="'Posted by: ' + ${ann.authorName}">Author</span>
+                    </div>
+                    <div th:if="${#lists.isEmpty(announcements)}" class="text-center py-8 text-slate-400 text-sm">
+                        No active notices found.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<div th:replace="~{layout/main-layout :: toast}"></div>
+<script th:replace="~{layout/main-layout :: toastScript}"></script>
+</body>
+</html>

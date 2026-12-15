@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: student-management-system
+
+  # H2 Database Configuration (Default for out-of-the-box running)
+  datasource:
+    url: jdbc:h2:mem:smsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+  # Commented-out MySQL Database Configuration (For production/college deployment)
+  # datasource:
+  #   url: jdbc:mysql://localhost:3306/sms_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+  #   username: root
+  #   password: your_mysql_password
+  #   driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    # Use MySQL8Dialect if switching to MySQL
+    # database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8081
+
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
